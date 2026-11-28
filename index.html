@@ -35,7 +35,7 @@
     .eyebrow:before{content:"";height:2px;width:27px;background:#18b9a5;border-radius:4px}
     h1{font-size:clamp(36px,5.5vw,60px);line-height:1.15;letter-spacing:-.05em;margin:17px 0 15px;font-weight:900;color:#173653}
     h1 span{background:linear-gradient(95deg,#078f83,#2878d5);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .hero-copy{max-width:590px;color:#5d748c;font-size:15px;margin:0}
+    .hero-copy{max-width:590px;color:#d93045;font-size:15px;font-weight:800;margin:0}
     .hero-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:27px}
     .nav-chip{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 10px;border-radius:12px;text-decoration:none;background:#fff;border:1px solid #dce8f0;color:#31516e;font-size:12px;font-weight:800;box-shadow:0 4px 12px rgba(32,74,112,.04);transition:.2s}
     .nav-chip:hover{transform:translateY(-2px);border-color:#7bd5c9;background:#f4fffc;color:#078f83}
@@ -123,6 +123,20 @@
     .auth-success{display:none;background:#effaf6;border:1px solid #d4eee5;color:#26675a;padding:14px;border-radius:13px;font-size:14px;line-height:1.8;margin-top:16px}.auth-success.show{display:block}
     .copy-toast{position:fixed;z-index:1001;bottom:22px;left:50%;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#173954;color:white;border-radius:999px;padding:10px 16px;font-size:13px;transition:.2s}.copy-toast.show{opacity:1;transform:translate(-50%,0)}
 
+  
+    .auth-gate.success-state{padding:22px;backdrop-filter:blur(12px)}
+    .auth-gate.success-state .auth-card{width:min(760px,100%);padding:clamp(28px,5vw,54px);border-radius:26px;box-shadow:0 30px 100px rgba(14,48,75,.24)}
+    .auth-gate.success-state .auth-mark{width:68px;height:68px;font-size:28px;border-radius:22px;margin:0 auto 20px}
+    .auth-gate.success-state .auth-card h2{text-align:center;font-size:clamp(26px,4vw,36px);margin-bottom:14px}
+    .auth-gate.success-state .auth-card>p,.auth-gate.success-state #accessPassword,.auth-gate.success-state .auth-submit,.auth-gate.success-state .auth-error,.auth-gate.success-state .auth-note{display:none}
+    .auth-gate.success-state .auth-success{display:block;margin-top:18px;padding:clamp(22px,4vw,38px);font-size:clamp(17px,2.3vw,22px);line-height:2;text-align:center;border-radius:18px}
+    .auth-confirm{display:none;width:min(360px,100%);margin:26px auto 0;padding:16px 22px;border:0;border-radius:13px;background:linear-gradient(100deg,#13bba5,#347fce);color:#fff;font:inherit;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(22,143,156,.24)}
+    .auth-confirm.show{display:block}
+    .auth-confirm:hover{filter:brightness(1.05);transform:translateY(-1px)}
+    .next-link{text-align:left}
+    .next-link strong{font-size:clamp(17px,2.4vw,21px);line-height:1.55}
+    @media(max-width:600px){.auth-gate.success-state{padding:16px}.auth-gate.success-state .auth-card{padding:25px 19px}.auth-gate.success-state .auth-success{font-size:17px;line-height:1.9}}
+
   </style>
 </head>
 <body>
@@ -134,6 +148,7 @@
       <input id="accessPassword" type="password" inputmode="numeric" autocomplete="current-password" placeholder="请输入访问密码" aria-label="访问密码" required>
       <button class="auth-submit" type="submit">验证并进入</button><div class="auth-error" id="authError"></div>
       <div class="auth-success" id="authSuccess">尊贵的用户，密码验证通过！您已获得查看权限，请按顺序仔细阅读全部步骤并同步实操。过程中如有疑问，欢迎随时联系客服咨询。</div>
+      <button class="auth-confirm" id="authConfirm" type="button">确认并进入首页</button>
       <div class="auth-note">验证成功后，本浏览器将记住访问权限，下次打开无需重复输入。</div>
     </form>
   </div><div class="copy-toast" id="copyToast">微信号已复制</div>
@@ -149,44 +164,31 @@
     <div class="wrap hero-grid">
       <div>
         <div class="eyebrow">Digital payment · Quick start</div>
-        <h1><span>国际支付卡</span><br>开通指南</h1>
-        <p class="hero-copy">从账户准备、国际支付卡申请到信息查看，清晰了解每个操作环节。建议按页面顺序完成，并在操作前确认平台最新规则。</p>
-        <nav class="hero-nav" aria-label="页面导航">
-          <a class="nav-chip" href="#registration"><span class="n">01</span>必备账户注册</a>
-          <a class="nav-chip" href="#fees"><span class="n">02</span>申请费用说明</a>
-          <a class="nav-chip" href="#tips"><span class="n">03</span>操作注意事项</a>
-          <a class="nav-chip" href="#contact"><span class="n">04</span>联系徽信客服</a>
-        </nav>
+        <h1><span>国际支付卡</span><br>开通教学</h1>
+        <p class="hero-copy">强烈建议按照顺序阅读与操作，这样才能顺利开通国际支付卡。</p>
       </div>
       <div class="hero-visual" aria-hidden="true"><div class="orb"></div><div class="hero-card"><div class="card-chip"></div><div class="card-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 8888</div><div class="card-bottom"><span>PAYMENT CARD</span><b>VISA</b></div></div></div>
     </div>
   </header>
 
-  <div class="wrap" style="padding-top:22px">
-    <aside class="help-panel" id="contact">
-      <div><strong>遇到问题？联系微信客服获取帮助</strong><p>操作疑问、页面无法打开等问题，可添加微信咨询。</p><div class="help-id">微信号：VIPTP66</div></div>
-      <button class="help-button copy-wechat" type="button" aria-label="复制微信号">联系微信客服</button>
-    </aside>
-  </div>
-
   <main class="wrap">
     <section class="section" id="registration">
       <div class="section-head"><div class="num">01</div><div><h2>必须注册的账户</h2><p class="desc">开始申请前，请先完成以下两个账户的注册。</p></div></div>
       <div class="steps">
-        <article class="step"><div class="step-top"><span class="step-index">01</span><strong>注册 国际支付卡 账户</strong></div><p>打开魔法，进入注册页面，按照平台提示完成账户创建及所需验证。</p><a class="btn" href="https://okx.s.gy/HzT0Mm" target="_blank" rel="noopener noreferrer">点击前往注册 <span>↗</span></a></article>
-        <article class="step"><div class="step-top"><span class="step-index">02</span><strong>注册欧易（OKX）账户</strong></div><p>打开魔法，进入 OKX 官方网站，选择<b>中国居住地</b>完成账户创建及所需验证。</p><a class="btn secondary" href="https://okx.s.gy/Vy90wP" target="_blank" rel="noopener noreferrer">点击前往注册 <span>↗</span></a></article>
+        <article class="step"><div class="step-top"><span class="step-index">01</span><strong>注册 国际支付卡 账户</strong></div><p>打开魔法，进入注册页面，按照平台提示完成账户创建及所需验证。【完成后继续返回本教程继续阅读】</p><a class="btn" href="https://okx.s.gy/HzT0Mm" target="_blank" rel="noopener noreferrer">点击前往注册 <span>↗</span></a></article>
+        <article class="step"><div class="step-top"><span class="step-index">02</span><strong>注册欧易（OKX）账户</strong></div><p>打开魔法，进入 OKX 官方网站，选择<b>中国居住地</b>完成账户创建及所需验证。【完成后继续返回本教程继续阅读】</p><a class="btn secondary" href="https://okx.s.gy/Vy90wP" target="_blank" rel="noopener noreferrer">点击前往注册 <span>↗</span></a></article>
       </div>
     </section>
 
     <section class="section" id="fees">
-      <div class="section-head"><div class="num">02</div><div><h2>国际支付卡申请情况说明</h2><p class="desc">请在申请前了解卡片性质、日常使用及注销相关费用。</p></div></div>
+      <div class="section-head"><div class="num">02</div><div><h2>国际支付卡申请说明</h2><p class="desc">请在申请前了解卡片信息、日常使用及注销相关费用。</p></div></div>
       <div class="warning"><span class="warning-icon">⚠</span><div><strong>申请前请确认卡片性质与费用规则</strong><br>国际支付卡是美国的，可以充值绑定各种AI工具，包括GPT/Claude/Gemini/美区苹果商城 AppStore 等工具，自带账单地址，保持良好的用卡习惯<b>可反复使用5年</b>。</div></div>
       <div class="fee-grid">
         <div class="fee"><div class="fee-label">首次充值金额</div><div class="fee-value"><em>21U</em></div><div class="fee-foot">10U 保证金（冻结不可用）+ 11U 可用</div></div>
         <div class="fee"><div class="fee-label">首次开卡不收费</div><div class="fee-value"><em>≈5U</em></div><div class="fee-foot">此处费用指的是注销卡片费用，不注销无此费用。</div></div>
       </div>
       <div class="list">
-        <div class="list-item"><span class="bullet"></span><span>长期使用卡片，根据实际消费情况充值，卡上持续保持约 1–2 美元余额就行。</span></div>
+        <div class="list-item"><span class="bullet"></span><span>长期使用卡片，根据实际消费情况充值，卡上保持约 1–2 美元余额就行。</span></div>
         <div class="list-item"><span class="bullet"></span><span>如不再使用卡片，可按平台流程申请注销。注销费用参考为 5.99U（含开卡赠送的 1U）实际注销卡片4.99U。</span></div>
         <div class="list-item"><span class="bullet"></span><span>注销后满 1 个月无交易，自动退回 10U 保证金及未使用余额，后续可转回支付宝/微信。</span></div>
       </div>
@@ -196,18 +198,23 @@
       <div class="section-head"><div class="num">03</div><div><h2>操作注意事项</h2><p class="desc">提前了解常见情况，减少申请过程中的操作问题。</p></div></div>
       <div class="notice-grid">
         <article class="notice-card"><div class="icon">!</div><div><strong>页面打不开的</strong><p>要用魔法上网（东南亚最佳，其他地区也可以，具体自行测试）。</p></div></article>
-        <article class="notice-card"><div class="icon">!</div><div><strong>魔法后依旧打不开</strong><p>请上滑本文档，联系客服徽信处理。</p></div></article>
+        <article class="notice-card"><div class="icon">!</div><div><strong>魔法后依旧打不开</strong><p>请下滑本页面，联系客服徽信处理。</p></div></article>
         <article class="notice-card"><div class="icon">!</div><div><strong>平台实名要求</strong><p>正规卡都要实名，基本操作，不用再问了（这块没办法跳过，除非不用）。</p></div></article>
       </div>
     </section>
 
-    <a class="next-link" href="recharge.html">
-      <div><strong>第二部分：国际支付卡充值开卡教程</strong><small>完成必备帐号注册后，点击进入第二部分，查看国际支付卡充值与激活的完整操作步骤</small></div><span class="next-arrow">↗</span>
+    <a class="next-link" href="recharge.html" aria-label="进入国际支付卡充值开卡教程">
+      <div><strong>→点这里，进入国际支付卡开卡流程 ←</strong><small>第二部分：充值开卡教程 · 完成必备帐号注册后，点击进入查看完整操作步骤</small></div><span class="next-arrow">↗</span>
     </a>
+
+    <aside class="help-panel" id="contact">
+      <div><strong>遇到问题？联系微信客服获取帮助</strong><p>操作疑问、页面无法打开等问题，可添加微信咨询。</p><div class="help-id">微信号：VIPTP66</div></div>
+      <button class="help-button copy-wechat" type="button" aria-label="复制微信号">联系微信客服</button>
+    </aside>
 
     <section class="section" id="card-info">
       <div class="section-head"><div class="num">04</div><div><h2>国际支付卡信息说明</h2><p class="desc">申请完成后，可根据示意图查看国际支付卡资料对应位置。</p></div></div>
-      <div class="image-frame"><img id="cardImage" src="https://free.boltp.com/2026/11/26/6b081593a4d18.webp" alt="国际支付卡国际支付卡信息说明" loading="lazy"></div>
+      <div class="image-frame"><img id="cardImage" src="https://a1.boltp.com/2026/11/29/6b0b084ed7b77.png" alt="国际支付卡国际支付卡信息说明" loading="lazy"></div>
       <p class="image-caption">国际支付卡信息示意 · 点击图片查看高清大图</p>
     </section>
 
@@ -229,14 +236,21 @@
     const authForm=document.getElementById('authForm');
     const authError=document.getElementById('authError');
     const authSuccess=document.getElementById('authSuccess');
+    const authConfirm=document.getElementById('authConfirm');
     if(localStorage.getItem('internationalCardGuideAccess')==='granted') authGate.classList.add('hidden');
     authForm.addEventListener('submit',e=>{
       e.preventDefault();
       if(document.getElementById('accessPassword').value==='8888'){
-        localStorage.setItem('internationalCardGuideAccess','granted');
-        authError.textContent='';authSuccess.classList.add('show');
-        setTimeout(()=>authGate.classList.add('hidden'),2200);
+        authError.textContent='';
+        authGate.classList.add('success-state');
+        authSuccess.classList.add('show');
+        authConfirm.classList.add('show');
+        authConfirm.focus();
       }else authError.textContent='密码错误，请重新输入。';
+    });
+    authConfirm.addEventListener('click',()=>{
+      localStorage.setItem('internationalCardGuideAccess','granted');
+      authGate.classList.add('hidden');
     });
     const toast=document.getElementById('copyToast');
     document.querySelectorAll('.copy-wechat').forEach(btn=>btn.addEventListener('click',async()=>{
