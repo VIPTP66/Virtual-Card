@@ -39,7 +39,17 @@ footer{text-align:center;color:#91a2b2;font-size:11px;padding:0 0 26px;letter-sp
 .refund-link:hover{transform:translateY(-2px);box-shadow:0 11px 22px #168f9c40}
 @media(max-width:760px){.flow-grid{grid-template-columns:1fr;gap:9px}.flow-step{min-height:82px}.flow-step:not(:last-child):after{content:"⌄";right:calc(50% - 10px);top:auto;bottom:-16px;font-size:19px}.refund-cta{align-items:flex-start;flex-direction:column;padding:21px}.refund-link{width:100%;justify-content:center}}
 @media(max-width:390px){}
-</style></head><body>
+</style>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3TT60T0SBY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3TT60T0SBY');
+  </script>
+  <!-- End Google Analytics 4 -->
+</head><body>
 <div class="wrap"><header class="topbar"><div class="brand"><span class="mark">P</span> PAYMENT GUIDE</div><a class="toplink" href="index.html">← 返回首页</a></header></div>
 <header class="hero"><div class="wrap"><div class="eyebrow">CARD TOP-UP · ACTIVATION GUIDE</div><h1><span>国际卡充值开卡</span>教程</h1><p>从资金准备到开通国际支付卡，按照流程一步步完成。</p></header>
 <main class="wrap">
@@ -95,4 +105,27 @@ const lightbox=document.getElementById('lightbox'),lightboxImg=document.getEleme
 document.querySelectorAll('.zoomable').forEach(img=>img.addEventListener('click',()=>{lightboxImg.src=img.src;lightbox.classList.add('open');document.body.style.overflow='hidden'}));
 function closeLightbox(){lightbox.classList.remove('open');document.body.style.overflow='';lightboxImg.src=''}
 document.getElementById('closeLightbox').addEventListener('click',closeLightbox);lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
-</script></body></html>
+</script><script>
+  // GA4：统计页面内链接和按钮点击，不改变原有交互逻辑
+  document.addEventListener('click', function(event) {
+    var target = event.target.closest('a, button');
+    if (!target || typeof gtag !== 'function') return;
+
+    var buttonName = (target.getAttribute('aria-label') ||
+      target.innerText || target.textContent || target.title || '未命名按钮')
+      .replace(/\s+/g, ' ').trim().slice(0, 100);
+
+    var pageName = location.pathname.split('/').pop() || 'index.html';
+    var section = target.closest('section, header, footer, nav');
+    var buttonLocation = section ? (section.id || section.className || section.tagName.toLowerCase()) : '页面其他位置';
+    var destination = target.href || target.getAttribute('data-target') || '';
+
+    gtag('event', 'guide_button_click', {
+      button_name: buttonName,
+      page_name: pageName,
+      button_location: String(buttonLocation).slice(0, 100),
+      destination: String(destination).slice(0, 200)
+    });
+  });
+</script>
+</body></html>

@@ -138,6 +138,16 @@
     @media(max-width:600px){.auth-gate.success-state{padding:16px}.auth-gate.success-state .auth-card{padding:25px 19px}.auth-gate.success-state .auth-success{font-size:17px;line-height:1.9}}
 
   </style>
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3TT60T0SBY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3TT60T0SBY');
+  </script>
+  <!-- End Google Analytics 4 -->
 </head>
 <body>
 
@@ -261,5 +271,28 @@
     }));
 
   </script>
+<script>
+  // GA4：统计页面内链接和按钮点击，不改变原有交互逻辑
+  document.addEventListener('click', function(event) {
+    var target = event.target.closest('a, button');
+    if (!target || typeof gtag !== 'function') return;
+
+    var buttonName = (target.getAttribute('aria-label') ||
+      target.innerText || target.textContent || target.title || '未命名按钮')
+      .replace(/\s+/g, ' ').trim().slice(0, 100);
+
+    var pageName = location.pathname.split('/').pop() || 'index.html';
+    var section = target.closest('section, header, footer, nav');
+    var buttonLocation = section ? (section.id || section.className || section.tagName.toLowerCase()) : '页面其他位置';
+    var destination = target.href || target.getAttribute('data-target') || '';
+
+    gtag('event', 'guide_button_click', {
+      button_name: buttonName,
+      page_name: pageName,
+      button_location: String(buttonLocation).slice(0, 100),
+      destination: String(destination).slice(0, 200)
+    });
+  });
+</script>
 </body>
 </html>

@@ -33,6 +33,16 @@ h3{font-size:15px;color:#244760;margin:19px 0 9px}.nums{list-style:none;padding:
 footer{text-align:center;color:#91a2b2;font-size:11px;padding:0 0 26px;letter-spacing:.05em}
 @media(max-width:650px){.wrap{width:min(100% - 28px,1000px)}.topbar{height:60px}.hero{padding:38px 0 29px}.choices{grid-template-columns:1fr}.choice{min-height:94px}.help{align-items:flex-start;flex-direction:column;padding:20px}.copy{width:100%}.panel{padding:21px 17px}.head{gap:11px}h2{font-size:19px}}
 </style>
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3TT60T0SBY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3TT60T0SBY');
+  </script>
+  <!-- End Google Analytics 4 -->
 </head>
 <body>
 <div class="wrap"><header class="topbar"><div class="brand"><span class="mark">P</span> PAYMENT GUIDE</div><a class="toplink" href="index.html">← 返回首页</a></header></div>
@@ -76,5 +86,28 @@ footer{text-align:center;color:#91a2b2;font-size:11px;padding:0 0 26px;letter-sp
 const buttons=[...document.querySelectorAll('.choice')],panels=[...document.querySelectorAll('.scenario')];
 buttons.forEach(btn=>btn.addEventListener('click',()=>{buttons.forEach(b=>{const on=b===btn;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});panels.forEach(p=>p.classList.toggle('active',p.id===btn.dataset.target));}));
 document.getElementById('copy').addEventListener('click',async()=>{const value=document.getElementById('wechat').textContent.trim(),toast=document.getElementById('toast');try{await navigator.clipboard.writeText(value);toast.textContent='微信号 VIPTP66 已复制'}catch(e){const t=document.createElement('textarea');t.value=value;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');toast.textContent='微信号 VIPTP66 已复制'}catch(_){toast.textContent='请手动复制微信号：VIPTP66'}t.remove()}toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200)});
+</script>
+<script>
+  // GA4：统计页面内链接和按钮点击，不改变原有交互逻辑
+  document.addEventListener('click', function(event) {
+    var target = event.target.closest('a, button');
+    if (!target || typeof gtag !== 'function') return;
+
+    var buttonName = (target.getAttribute('aria-label') ||
+      target.innerText || target.textContent || target.title || '未命名按钮')
+      .replace(/\s+/g, ' ').trim().slice(0, 100);
+
+    var pageName = location.pathname.split('/').pop() || 'index.html';
+    var section = target.closest('section, header, footer, nav');
+    var buttonLocation = section ? (section.id || section.className || section.tagName.toLowerCase()) : '页面其他位置';
+    var destination = target.href || target.getAttribute('data-target') || '';
+
+    gtag('event', 'guide_button_click', {
+      button_name: buttonName,
+      page_name: pageName,
+      button_location: String(buttonLocation).slice(0, 100),
+      destination: String(destination).slice(0, 200)
+    });
+  });
 </script>
 </body></html>
